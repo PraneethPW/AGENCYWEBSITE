@@ -103,3 +103,30 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the original visual language on phones while avoiding the GPU-heavy
+   blur, noise and off-screen rendering work that causes Android jank. */
+@media (hover: none), (pointer: coarse) {
+  [data-performance-mode="lite"] section:not(:first-of-type) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+
+  [data-performance-mode="lite"] [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-performance-mode="lite"] .film-noise,
+  [data-performance-mode="lite"] .video-scan {
+    display: none !important;
+  }
+
+  [data-performance-mode="lite"] .mobile-hero-reel {
+    display: block !important;
+  }
+
+  [data-performance-mode="lite"] * {
+    will-change: auto !important;
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   animate,
+  MotionConfig,
   motion,
   useInView,
   useReducedMotion,
@@ -49,6 +50,15 @@ import {
   SiVercel
 } from "react-icons/si";
 import type { IconType } from "react-icons";
+
+// Android and other coarse-pointer devices get the same design with a much
+// lighter motion budget. Desktop keeps the original animation treatment.
+const LOW_MOTION =
+  typeof window !== "undefined" &&
+  (window.matchMedia("(hover: none), (pointer: coarse)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+const MOTION_REPEAT = LOW_MOTION ? 0 : Infinity;
 
 type TechItem = {
   name: string;
@@ -224,7 +234,7 @@ const resumeOverviewDocs: PortfolioDoc[] = [
     tags: ["ATS-friendly", "Profile-ready", "Engineering"],
     tone: "ember",
     surface: "paper",
-    image: "praneeth_resume.png",
+    image: "praneeth_resume.webp",
     layout: "portrait"
   },
   {
@@ -235,7 +245,7 @@ const resumeOverviewDocs: PortfolioDoc[] = [
     tags: ["AI routing", "3D UI", "Deployment"],
     tone: "smoke",
     surface: "dark",
-    image: "foodshare_overview.png",
+    image: "foodshare_overview.webp",
     layout: "portrait"
   },
   {
@@ -246,7 +256,7 @@ const resumeOverviewDocs: PortfolioDoc[] = [
     tags: ["Clinical AI", "3D visuals", "Protected workflow"],
     tone: "ash",
     surface: "dark",
-    image: "cephgrow_overview.png",
+    image: "cephgrow_overview.webp",
     layout: "portrait"
   },
   {
@@ -257,7 +267,7 @@ const resumeOverviewDocs: PortfolioDoc[] = [
     tags: ["Civic tooling", "OCR", "Admin flow"],
     tone: "sun",
     surface: "dark",
-    image: "civicflow_overview.png",
+    image: "civicflow_overview.webp",
     layout: "portrait"
   },
 ];
@@ -271,7 +281,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["AI", "Motion", "Web"],
     tone: "ember",
     surface: "dark",
-    image: "quantumqa_landing.png",
+    image: "quantumqa_landing.webp",
     layout: "landscape"
   },
   {
@@ -282,7 +292,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Platform", "3D", "Launch"],
     tone: "gold",
     surface: "dark",
-    image: "foodshare_landing.png",
+    image: "foodshare_landing.webp",
     layout: "landscape"
   },
   {
@@ -293,7 +303,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Clinical", "Grid", "Motion"],
     tone: "copper",
     surface: "dark",
-    image: "cephgrow_landing.png",
+    image: "cephgrow_landing.webp",
     layout: "landscape"
   },
   {
@@ -304,7 +314,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Commerce", "Product", "3D"],
     tone: "smoke",
     surface: "dark",
-    image: "tileskart_landing.png",
+    image: "tileskart_landing.webp",
     layout: "landscape"
   },
   {
@@ -315,7 +325,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Interview", "Orbit", "Analytics"],
     tone: "ash",
     surface: "dark",
-    image: "vocavision_landing.png",
+    image: "vocavision_landing.webp",
     layout: "landscape"
   },
   {
@@ -326,7 +336,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Academic", "QR", "Ops"],
     tone: "sun",
     surface: "dark",
-    image: "attendx_landing.png",
+    image: "attendx_landing.webp",
     layout: "landscape"
   },
   {
@@ -337,7 +347,7 @@ const showcaseDocs: PortfolioDoc[] = [
     tags: ["Emergency", "Network", "Glow"],
     tone: "ember",
     surface: "dark",
-    image: "signalflare_landing.png",
+    image: "signalflare_landing.webp",
     layout: "landscape"
   }
 ];
@@ -457,8 +467,8 @@ const BlinkDot: React.FC<{
   return (
     <motion.span
       aria-hidden
-      animate={{ opacity: [0.25, 1, 0.35, 1, 0.2], scale: [0.82, 1.1, 0.9, 1.08, 0.82] }}
-      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay }}
+      animate={LOW_MOTION ? undefined : { opacity: [0.25, 1, 0.35, 1, 0.2], scale: [0.82, 1.1, 0.9, 1.08, 0.82] }}
+      transition={{ duration: 1.6, repeat: MOTION_REPEAT, ease: "easeInOut", delay }}
       className={`inline-block h-2 w-2 rounded-full ${toneClass} ${className}`}
     />
   );
@@ -482,18 +492,18 @@ const CardFrame: React.FC<{
     <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-white/35 to-transparent opacity-40" />
     <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.11),transparent_24%,transparent_76%,rgba(255,255,255,0.08))] opacity-0 transition duration-300 group-hover:opacity-100" />
     <motion.div
-      animate={{ opacity: [0.16, 0.88, 0.22, 0.9, 0.18], scale: [0.92, 1.18, 0.96, 1.12, 0.92] }}
-      transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
+      animate={LOW_MOTION ? undefined : { opacity: [0.16, 0.88, 0.22, 0.9, 0.18], scale: [0.92, 1.18, 0.96, 1.12, 0.92] }}
+      transition={{ duration: 2.1, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute right-4 top-4 h-2.5 w-2.5 rounded-full bg-orange-300 shadow-[0_0_18px_rgba(251,146,60,0.75)]"
     />
     <motion.div
-      animate={{ x: ["-20%", "120%", "-20%"], opacity: [0, 0.85, 0] }}
-      transition={{ duration: 4.3, repeat: Infinity, ease: "easeInOut" }}
+      animate={LOW_MOTION ? undefined : { x: ["-20%", "120%", "-20%"], opacity: [0, 0.85, 0] }}
+      transition={{ duration: 4.3, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"
     />
     <motion.div
-      animate={{ opacity: [0, 0.7, 0], y: [0, 6, 0] }}
-      transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      animate={LOW_MOTION ? undefined : { opacity: [0, 0.7, 0], y: [0, 6, 0] }}
+      transition={{ duration: 3.2, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute inset-x-4 bottom-4 h-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,167,76,0.12),transparent_72%)]"
     />
     <div className="relative">{children}</div>
@@ -536,8 +546,8 @@ const ContributionBackdrop: React.FC = () => (
   <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[30px]">
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_15%,rgba(249,115,22,0.08),transparent_28%),radial-gradient(circle_at_78%_18%,rgba(34,197,94,0.12),transparent_32%)]" />
     <motion.div
-      animate={{ opacity: [0.18, 0.34, 0.22], y: [0, -5, 0] }}
-      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      animate={LOW_MOTION ? undefined : { opacity: [0.18, 0.34, 0.22], y: [0, -5, 0] }}
+      transition={{ duration: 7, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute left-1/2 top-5 w-[92%] max-w-[42rem] -translate-x-1/2 rounded-[24px] border border-emerald-200/10 bg-black/20 p-3 shadow-[0_0_70px_rgba(34,197,94,0.1)] backdrop-blur-2xl sm:left-auto sm:right-6 sm:top-5 sm:w-[38rem] sm:translate-x-0 sm:p-4"
     >
       <div className="mb-3 flex items-center justify-between gap-4">
@@ -553,11 +563,13 @@ const ContributionBackdrop: React.FC = () => (
           <motion.span
             key={index}
             animate={
-              level
+              LOW_MOTION
+                ? undefined
+                : level
                 ? { opacity: [0.48, 0.95, 0.58], scale: [1, 1.08, 1] }
                 : { opacity: [0.18, 0.26, 0.18] }
             }
-            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: (index % 13) * 0.035 }}
+            transition={{ duration: 2.8, repeat: MOTION_REPEAT, ease: "easeInOut", delay: (index % 13) * 0.035 }}
             className={`h-2.5 w-2.5 rounded-[4px] border border-white/5 sm:h-3 sm:w-3 ${
               [
                 "bg-white/[0.035]",
@@ -623,12 +635,12 @@ const ScrollStage: React.FC = () => {
         <motion.div
           style={{ opacity: sideFlash }}
           animate={{ x: [-18, 0, -18] }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.1, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute inset-y-0 left-0 w-32 bg-[radial-gradient(circle_at_28%_50%,rgba(251,146,60,0.46),transparent_56%)] blur-2xl"
         />
         <motion.div
           animate={{ opacity: [0.08, 0.48, 0.12, 0.42, 0.08], y: ["90vh", "-18vh"] }}
-          transition={{ duration: 3.6, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 3.6, repeat: MOTION_REPEAT, ease: "linear" }}
           className="absolute left-0 h-40 w-28 bg-gradient-to-b from-transparent via-amber-100/42 to-transparent blur-xl"
         />
         <div className="absolute inset-y-0 left-8 w-[2px] bg-gradient-to-b from-transparent via-white/24 to-transparent" />
@@ -650,7 +662,7 @@ const ScrollStage: React.FC = () => {
             ],
             scale: [0.96, 1.1, 0.96]
           }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.1, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute left-[1.16rem] h-7 w-7 -translate-y-1/2 rotate-45 rounded-[9px] border border-orange-50/80 bg-orange-300/38 backdrop-blur-xl"
         />
         <motion.div
@@ -673,12 +685,12 @@ const ScrollStage: React.FC = () => {
         <motion.div
           style={{ opacity: sideFlash }}
           animate={{ x: [18, 0, 18] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 2.4, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute inset-y-0 right-0 w-36 bg-[radial-gradient(circle_at_72%_50%,rgba(251,191,36,0.48),transparent_56%)] blur-2xl"
         />
         <motion.div
           animate={{ opacity: [0.1, 0.5, 0.14, 0.44, 0.1], y: ["-18vh", "90vh"] }}
-          transition={{ duration: 3.3, repeat: Infinity, ease: "linear", delay: 0.35 }}
+          transition={{ duration: 3.3, repeat: MOTION_REPEAT, ease: "linear", delay: 0.35 }}
           className="absolute right-0 h-40 w-32 bg-gradient-to-b from-transparent via-amber-100/44 to-transparent blur-xl"
         />
         <div className="absolute inset-y-0 right-8 w-[2px] bg-gradient-to-b from-transparent via-amber-100/24 to-transparent" />
@@ -701,7 +713,7 @@ const ScrollStage: React.FC = () => {
               "0 0 16px rgba(251,191,36,0.55), 0 0 38px rgba(249,115,22,0.34)"
             ]
           }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 3.2, repeat: MOTION_REPEAT, ease: "linear" }}
           className="absolute right-[1rem] h-8 w-8 -translate-y-1/2 rounded-xl border border-amber-50/80 bg-amber-200/32 backdrop-blur-xl"
         >
           <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-50 shadow-[0_0_14px_rgba(251,191,36,0.8)]" />
@@ -714,7 +726,7 @@ const ScrollStage: React.FC = () => {
             <motion.span
               key={item}
               animate={{ opacity: [0.2, 0.72, 0.2], x: [0, -9, 0] }}
-              transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut", delay: item * 0.18 }}
+              transition={{ duration: 2.1, repeat: MOTION_REPEAT, ease: "easeInOut", delay: item * 0.18 }}
               className="block h-[2px] w-12 rounded-full bg-gradient-to-l from-amber-100 via-amber-200 to-transparent shadow-[0_0_12px_rgba(251,191,36,0.62)]"
             />
           ))}
@@ -727,7 +739,7 @@ const ScrollStage: React.FC = () => {
         />
         <motion.div
           animate={{ opacity: [0.1, 0.56, 0.1], y: ["92vh", "-14vh"] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 3.2, repeat: MOTION_REPEAT, ease: "linear" }}
           className="absolute left-0 h-32 w-16 bg-gradient-to-b from-transparent via-amber-100/48 to-transparent blur-lg"
         />
         <motion.div
@@ -741,7 +753,7 @@ const ScrollStage: React.FC = () => {
         <motion.div
           style={{ top: leftScout }}
           animate={{ scale: [0.94, 1.14, 0.94], opacity: [0.82, 1, 0.82] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.8, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute left-3 h-7 w-7 -translate-y-1/2 rotate-45 rounded-[9px] border border-orange-50 bg-orange-300/58 shadow-[0_0_30px_rgba(251,146,60,0.9)]"
         />
       </div>
@@ -752,7 +764,7 @@ const ScrollStage: React.FC = () => {
         />
         <motion.div
           animate={{ opacity: [0.1, 0.56, 0.1], y: ["-14vh", "92vh"] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: 0.3 }}
+          transition={{ duration: 3, repeat: MOTION_REPEAT, ease: "linear", delay: 0.3 }}
           className="absolute right-0 h-32 w-16 bg-gradient-to-b from-transparent via-amber-100/48 to-transparent blur-lg"
         />
         <motion.div
@@ -766,25 +778,25 @@ const ScrollStage: React.FC = () => {
         <motion.div
           style={{ top: rightScout }}
           animate={{ scale: [0.94, 1.14, 0.94], opacity: [0.82, 1, 0.82] }}
-          transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.9, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute right-3 h-7 w-7 -translate-y-1/2 rounded-[9px] border border-amber-50 bg-amber-200/58 shadow-[0_0_30px_rgba(251,191,36,0.92)]"
         />
       </div>
       <motion.div
         animate={{ opacity: [0.05, 0.35, 0.08, 0.4, 0.05] }}
-        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 2.8, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className="absolute left-[6vw] top-[16vh] h-[1px] w-[30vw] bg-gradient-to-r from-transparent via-orange-200/70 to-transparent"
       />
       <motion.div
         style={{ x: driftLeft, y: driftCenter, rotate: tiltLeft }}
         animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.98, 1.03, 0.98] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 11, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className="absolute left-[-12vw] top-[10vh] hidden h-[40rem] w-[48vw] rounded-[3rem] border border-orange-200/10 bg-[linear-gradient(135deg,rgba(255,132,46,0.12),rgba(255,255,255,0.05)_44%,rgba(255,255,255,0.02))] shadow-[0_0_120px_rgba(255,132,46,0.12)] backdrop-blur-3xl md:block"
       />
       <motion.div
         style={{ x: driftRight, y: driftLeft, rotate: tiltRight }}
         animate={{ opacity: [0.2, 0.42, 0.2], scale: [0.96, 1.05, 0.96] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 12, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className="absolute right-[-10vw] top-[16vh] hidden h-[34rem] w-[28vw] rounded-[3rem] border border-amber-200/10 bg-[linear-gradient(215deg,rgba(255,185,88,0.12),rgba(255,255,255,0.05)_40%,rgba(255,133,55,0.05))] shadow-[0_0_110px_rgba(255,171,77,0.12)] backdrop-blur-3xl lg:block"
       />
       <motion.div
@@ -795,13 +807,13 @@ const ScrollStage: React.FC = () => {
         <motion.div
           style={{ x: driftLeft, y: driftCenter, rotate: tiltLeft }}
           animate={{ opacity: [0.28, 0.56, 0.28], scale: [0.96, 1.03, 0.96] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 10, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute left-[-16vw] top-0 h-[15rem] w-[72vw] rounded-[2rem] border border-orange-200/10 bg-[linear-gradient(135deg,rgba(255,132,46,0.14),rgba(255,255,255,0.05)_44%,rgba(255,255,255,0.02))] shadow-[0_0_80px_rgba(255,132,46,0.12)] backdrop-blur-3xl"
         />
         <motion.div
           style={{ x: driftRight, y: driftLeft, rotate: tiltRight }}
           animate={{ opacity: [0.18, 0.42, 0.18], scale: [0.95, 1.04, 0.95] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 11, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute right-[-18vw] top-[8rem] h-[13rem] w-[58vw] rounded-[2rem] border border-amber-200/10 bg-[linear-gradient(215deg,rgba(255,185,88,0.12),rgba(255,255,255,0.05)_40%,rgba(255,133,55,0.05))] shadow-[0_0_70px_rgba(255,171,77,0.12)] backdrop-blur-3xl"
         />
         <motion.div
@@ -814,14 +826,14 @@ const ScrollStage: React.FC = () => {
         </motion.div>
         <motion.div
           animate={{ opacity: [0.12, 0.7, 0.15, 0.8, 0.12], scale: [0.88, 1.14, 0.92, 1.08, 0.88] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.8, repeat: MOTION_REPEAT, ease: "easeInOut" }}
           className="absolute left-4 top-8"
         >
           <BlinkDot tone="orange" />
         </motion.div>
         <motion.div
           animate={{ opacity: [0.1, 0.6, 0.12, 0.7, 0.1], scale: [0.88, 1.12, 0.9, 1.06, 0.88] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+          transition={{ duration: 2.2, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.4 }}
           className="absolute right-5 top-[11rem]"
         >
           <BlinkDot tone="amber" />
@@ -837,31 +849,31 @@ const ScrollStage: React.FC = () => {
       </motion.div>
       <motion.div
         animate={{ opacity: [0.15, 0.9, 0.2, 0.85, 0.15], scale: [0.88, 1.12, 0.95, 1.06, 0.88] }}
-        transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 1.9, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className="absolute left-[9vw] top-[25vh]"
       >
         <BlinkDot tone="orange" />
       </motion.div>
       <motion.div
         animate={{ opacity: [0.12, 0.7, 0.15, 0.82, 0.12], scale: [0.88, 1.1, 0.92, 1.05, 0.88] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
+        transition={{ duration: 2.2, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.35 }}
         className="absolute right-[10vw] top-[58vh]"
       >
         <BlinkDot tone="amber" />
       </motion.div>
       <motion.div
         animate={{ opacity: [0.08, 0.45, 0.12, 0.48, 0.08], x: [0, 10, 0] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        transition={{ duration: 2.6, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.5 }}
         className="absolute bottom-[18vh] left-1/2 h-px w-[52vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
       />
       <motion.div
         animate={{ opacity: [0.12, 0.65, 0.18, 0.7, 0.12] }}
-        transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+        transition={{ duration: 3.6, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.2 }}
         className="absolute left-4 top-[16vh] h-[1px] w-[18vw] bg-gradient-to-r from-orange-300/0 via-orange-300/60 to-orange-300/0 md:hidden"
       />
       <motion.div
         animate={{ opacity: [0.1, 0.7, 0.15, 0.6, 0.1], x: [0, 8, 0] }}
-        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.25 }}
+        transition={{ duration: 2.8, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.25 }}
         className="absolute right-3 top-[22vh] h-[26rem] w-[1px] bg-gradient-to-b from-transparent via-orange-200/60 to-transparent md:hidden"
       />
       <motion.div
@@ -1011,7 +1023,7 @@ const HeroReel: React.FC = () => {
             <div className="grid gap-4">
               <motion.div
                 animate={{ opacity: [0.82, 1, 0.82], y: [0, -4, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 6, repeat: MOTION_REPEAT, ease: "easeInOut" }}
                 className="rounded-[26px] border border-white/12 bg-black/25 p-4 backdrop-blur-2xl"
               >
                 <div className="flex items-center justify-between">
@@ -1045,7 +1057,7 @@ const HeroReel: React.FC = () => {
 
               <motion.div
                 animate={{ opacity: [0.9, 1, 0.9], y: [0, -2, 0] }}
-                transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 5.4, repeat: MOTION_REPEAT, ease: "easeInOut" }}
                 className="rounded-[26px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.025))] p-4 shadow-inner shadow-black/20 backdrop-blur-2xl"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -1113,7 +1125,7 @@ const MobileHeroReel: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.1 }}
       style={{ y: scrollDrift }}
-      className="mx-auto mt-8 w-full max-w-[36rem] overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.06] p-4 shadow-2xl shadow-black/35 backdrop-blur-3xl lg:hidden"
+      className="mobile-hero-reel mx-auto mt-8 w-full max-w-[36rem] overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.06] p-4 shadow-2xl shadow-black/35 backdrop-blur-3xl lg:hidden"
     >
       <div className="rounded-[22px] border border-orange-200/12 bg-[radial-gradient(circle_at_50%_14%,rgba(255,148,53,0.28),rgba(255,148,53,0.08)_28%,rgba(0,0,0,0.22)_72%)] p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
@@ -1212,7 +1224,7 @@ const ProfileLaunchBackdrop: React.FC = () => (
   <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
     <motion.div
       animate={{ opacity: [0.18, 0.32, 0.2], y: [0, -8, 0], rotate: [-5, -4, -5] }}
-      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 8, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute -right-16 top-8 hidden w-[31rem] rounded-[28px] border border-white/10 bg-black/22 p-5 shadow-[0_0_90px_rgba(255,145,65,0.1)] backdrop-blur-2xl lg:block"
     >
       <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
@@ -1239,7 +1251,7 @@ const ProfileLaunchBackdrop: React.FC = () => (
             <div className="h-1.5 overflow-hidden rounded-full bg-white/8">
               <motion.div
                 animate={{ scaleX: [0.52, 0.86, 0.62] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: index * 0.16 }}
+                transition={{ duration: 3.2, repeat: MOTION_REPEAT, ease: "easeInOut", delay: index * 0.16 }}
                 className="h-full origin-left rounded-full bg-gradient-to-r from-orange-300 via-amber-200 to-emerald-300"
               />
             </div>
@@ -1250,7 +1262,7 @@ const ProfileLaunchBackdrop: React.FC = () => (
 
     <motion.div
       animate={{ opacity: [0.16, 0.3, 0.18], y: [0, 7, 0], rotate: [6, 5, 6] }}
-      transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+      transition={{ duration: 8.5, repeat: MOTION_REPEAT, ease: "easeInOut", delay: 0.4 }}
       className="absolute left-[44%] top-[5.5rem] hidden w-[24rem] rounded-[26px] border border-sky-200/10 bg-white/[0.035] p-4 shadow-[0_0_80px_rgba(56,189,248,0.08)] backdrop-blur-2xl lg:block"
     >
       <div className="h-20 rounded-[20px] border border-white/8 bg-[linear-gradient(135deg,rgba(255,255,255,0.12),rgba(56,189,248,0.08),rgba(255,145,65,0.08))]" />
@@ -1278,7 +1290,7 @@ const ProfileLaunchBackdrop: React.FC = () => (
 
     <motion.div
       animate={{ opacity: [0.18, 0.3, 0.2], y: [0, -5, 0] }}
-      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 7, repeat: MOTION_REPEAT, ease: "easeInOut" }}
       className="absolute left-1/2 top-[13rem] w-[21rem] -translate-x-1/2 rounded-[24px] border border-white/8 bg-black/20 p-4 shadow-[0_0_70px_rgba(255,145,65,0.08)] backdrop-blur-2xl lg:hidden"
     >
       <div className="mb-4 flex items-center justify-between">
@@ -1322,7 +1334,7 @@ const SectionProfileBackdrop: React.FC<{
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,145,65,0.07),transparent_28%),radial-gradient(circle_at_82%_18%,rgba(56,189,248,0.055),transparent_26%)]" />
       <motion.div
         animate={{ opacity: [0.12, 0.24, 0.15], y: [0, compact ? -4 : -7, 0] }}
-        transition={{ duration: compact ? 6 : 7.5, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: compact ? 6 : 7.5, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className={`absolute ${sideClass} top-4 w-[18.5rem] max-w-[calc(100%-1.5rem)] rounded-[24px] border border-white/8 bg-black/18 p-3 shadow-[0_0_70px_rgba(255,145,65,0.07)] backdrop-blur-2xl sm:top-5 sm:w-[25rem] sm:p-4`}
       >
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -1370,8 +1382,8 @@ const GalleryCard: React.FC<{ item: PortfolioDoc; index: number }> = ({ item, in
         className={`absolute inset-0 bg-gradient-to-br ${toneStyles[item.tone].accent} opacity-0 transition duration-300 group-hover:opacity-100`}
       />
       <motion.div
-        animate={{ opacity: [0.12, 0.72, 0.2, 0.78, 0.12], x: ["-12%", "112%", "-12%"] }}
-        transition={{ duration: 4.8 + index * 0.25, repeat: Infinity, ease: "easeInOut" }}
+        animate={LOW_MOTION ? undefined : { opacity: [0.12, 0.72, 0.2, 0.78, 0.12], x: ["-12%", "112%", "-12%"] }}
+        transition={{ duration: 4.8 + index * 0.25, repeat: MOTION_REPEAT, ease: "easeInOut" }}
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
       />
       <div className="absolute inset-x-4 bottom-4 h-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,167,76,0.12),transparent_72%)]" />
@@ -1408,6 +1420,7 @@ const GalleryCard: React.FC<{ item: PortfolioDoc; index: number }> = ({ item, in
                 item.surface === "paper" ? "bg-[#f5ede1]" : "bg-black/40"
               }`}
               loading="lazy"
+              decoding="async"
             />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.02),transparent_18%,transparent_74%,rgba(0,0,0,0.14))]" />
           </div>
@@ -1432,7 +1445,7 @@ const MotionRail: React.FC<{
   items: PortfolioDoc[];
   direction: "left" | "right";
 }> = ({ label, title, tone, items, direction }) => {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || LOW_MOTION;
   const trackItems = [...items, ...items];
 
   return (
@@ -1456,7 +1469,7 @@ const MotionRail: React.FC<{
           }
           transition={{
             duration: Math.max(24, items.length * 7),
-            repeat: Infinity,
+            repeat: MOTION_REPEAT,
             ease: "linear"
           }}
         >
@@ -1527,8 +1540,9 @@ const PortfolioVault: React.FC = () => {
 
 const Home: React.FC = () => {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050505] text-neutral-100 antialiased">
-      <ScrollStage />
+    <MotionConfig reducedMotion={LOW_MOTION ? "always" : "user"}>
+    <main data-performance-mode={LOW_MOTION ? "lite" : "full"} className="relative min-h-screen overflow-hidden bg-[#050505] text-neutral-100 antialiased">
+      {!LOW_MOTION ? <ScrollStage /> : null}
 
       <div className="relative mx-auto max-w-7xl px-6 py-4 sm:px-6 sm:py-5 lg:px-8">
         <motion.nav
@@ -1645,7 +1659,7 @@ const Home: React.FC = () => {
                     <div className={`absolute inset-0 bg-gradient-to-br ${profile.ring} opacity-0 transition duration-300 group-hover:opacity-100`} />
                     <motion.div
                       animate={{ opacity: [0.08, 0.55, 0.08], x: ["-18%", "118%"] }}
-                      transition={{ duration: 4.2 + index * 0.35, repeat: Infinity, ease: "easeInOut" }}
+                      transition={{ duration: 4.2 + index * 0.35, repeat: MOTION_REPEAT, ease: "easeInOut" }}
                       className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
                     />
                     <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),transparent_34%,transparent_66%,rgba(255,255,255,0.03))] opacity-0 transition duration-300 group-hover:opacity-100" />
@@ -1668,7 +1682,7 @@ const Home: React.FC = () => {
           </motion.div>
 
           <div className="relative z-10">
-            <HeroReel />
+            {!LOW_MOTION ? <HeroReel /> : null}
             <MobileHeroReel />
           </div>
         </section>
@@ -1979,6 +1993,7 @@ const Home: React.FC = () => {
         </footer>
       </div>
     </main>
+    </MotionConfig>
   );
 };
 
